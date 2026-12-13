@@ -1,5 +1,5 @@
 // 3쿠션 당구 서비스 워커 — 게임 파일을 저장해 두고, 새 버전이 있으면 자동으로 바꿔 씀
-const CACHE = 'three-cushion-v1';           // 게임을 고쳐 올릴 때 v2, v3…로 올리면 확실히 새로 받음
+const CACHE = 'three-cushion-v2';           // 게임을 고쳐 올릴 때 v2, v3…로 올리면 확실히 새로 받음
 const FILES = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/icon-maskable-512.png'];
 

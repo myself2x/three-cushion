@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>3쿠션 당구</title>
 <meta name="theme-color" content="#151210">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -9,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-
+<title>3쿠션 당구</title>
 <meta name="claude:search" content="3쿠션(쓰리쿠션) 캐롬 당구 시뮬레이션 게임. 스크롤 없이 한 화면에 당구대가 꽉 차고, 작은 두께 창과 당점·힘 패널을 끌어 옮기며 친다. 위에서 본 테이블과 함께, 내 공 뒤에서 조준선을 따라 보는 시선 화면과 두께 확대 창으로 목적구를 맞힐 두께를 확인할 수 있다. 흰 공·노란 공·빨간 공 세 개로 치며, 수구가 두 목적구를 모두 맞히기 전에 쿠션을 세 번 이상 닿아야 득점한다. 파란 천 대형 대대 테이블 위에서 조준, 힘 조절, 당점(밀어치기·끌어치기·좌우 회전)을 정해 치는 2인 대전 또는 혼자 연습용 물리 시뮬레이터.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
@@ -61,6 +60,23 @@ button.warn{background:#4a1c15;border-color:#8d3a2b}
  .tr2 .board{flex:1 1 100%;flex-wrap:nowrap}.tr2 .board .pl{flex:1 1 0;min-width:0}
  .tr2>button{flex:1 1 40%}
 }
+
+/* 튜토리얼 */
+.fig .tutc{position:absolute;left:calc(var(--tl,0px) + 12px);top:calc(var(--tt,0px) + 12px);width:min(330px,calc(var(--tw,100%) - 24px));max-height:calc(var(--th,100%) - 24px);overflow:auto;background:rgba(24,20,16,.93);border:1px solid rgba(244,194,27,.45);border-radius:12px;padding:10px 12px;z-index:5;font-size:13px;line-height:1.55}
+.tutc.mini #tutBody{display:none}.tutc.mini #tutMin{transform:rotate(180deg)}
+.tuth{display:flex;align-items:center;gap:8px}.tuth b{flex:1;font-size:14px;color:var(--acc)}
+.tuth button{min-height:26px!important;height:26px;width:28px;padding:0!important;background:transparent;border:0;color:var(--mut)}
+#tutTx p{margin:6px 0}#tutTx b{color:#fff}
+.tutsys{display:none;margin:8px 0;padding:8px 10px;background:#0e0c0a;border-radius:8px;font-variant-numeric:tabular-nums}
+.tutsys.on{display:block}.tutsys .big{font-size:18px;font-weight:800;color:#7fe0a0}
+.tutres{margin:6px 0;font-weight:700}.tutres:empty{display:none}.tutres.ok{color:#7fe0a0}.tutres.no{color:#ff9a8a}
+.tuta{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.tuta button{min-height:30px!important;height:30px;padding:0 10px!important;font-size:12px!important}
+#tutNext.go{background:var(--acc);color:#2c1f00;border-color:var(--acc)}
+#tutLs{display:flex;flex-direction:column;gap:6px}
+.tl{display:flex;align-items:center;gap:10px;text-align:left;min-height:48px!important;height:auto;padding:8px 12px!important;border-radius:10px!important}
+.tl small{display:block;color:var(--mut);font-weight:400}.tl .n{flex:none;width:26px;height:26px;border-radius:50%;background:#3a3129;display:flex;align-items:center;justify-content:center;font-size:12px}
+.tl.done .n{background:#2f7a4a}.tlg{color:var(--mut);font-size:12px;margin:8px 0 2px}
+.tutmode .tr2{display:none}.tutmode #help{display:none}
 /* 세부 조정 패널: 작게, 끌어서 옮기기, 접기 */
 #fig .view,#fig.ph-adj .view{display:none!important}
 .cp{position:absolute;display:none;z-index:3;background:rgba(14,11,9,.8);border:1px solid rgba(255,255,255,.12);border-radius:10px;color:var(--ink);font-size:12px;user-select:none}
@@ -95,7 +111,7 @@ button.warn{background:#4a1c15;border-color:#8d3a2b}
 .ph-adj .view{display:block!important}.ph-adj .padbox{display:flex!important}
 .ph-adj #tips,.ph-shot #tips{display:none!important}
 .aimhint{position:absolute;left:50%;bottom:calc(var(--tt,0px) + 14px);transform:translateX(-50%);background:rgba(10,8,6,.72);padding:6px 14px;border-radius:20px;font-size:13px;pointer-events:none;white-space:nowrap;display:none}
-.ph-aim .aimhint{display:block}.cpu .aimhint{display:none}
+.ph-aim .aimhint{display:block}.cpu .aimhint{display:none}.cpu.cmpon .aimhint{display:block}
 .fig .view{position:absolute;left:var(--tl);top:var(--tt);width:calc(var(--tw)/2);height:var(--th);opacity:1;border-radius:14px 0 0 14px;background:rgba(10,8,6,.5);pointer-events:none;overflow:hidden}
 .fig .padbox{position:absolute;left:calc(var(--tl) + var(--tw)/2);top:var(--tt);bottom:auto;width:calc(var(--tw)/2);height:var(--th);flex-direction:column;justify-content:center;align-items:center;gap:12px;padding:16px;border-radius:0 14px 14px 0;background:rgba(18,14,11,.74);backdrop-filter:blur(4px)}
 .port .view{width:var(--tw);height:calc(var(--th)/2);border-radius:14px 14px 0 0}
@@ -133,7 +149,7 @@ canvas#cv{display:block;width:100%;touch-action:none;cursor:crosshair}
 <div class="app">
 <div class="top" id="top">
   <div class="tr1"><h1>3쿠션 당구</h1><p id="status" aria-live="polite"></p>
-    <div class="tbtn"><span class="rlab">테이블 방향</span><button id="rot90" aria-label="테이블 90도 회전">⟲ 90°</button><span class="tsep"></span><button id="help">HELP</button><button id="undo" disabled>BACK</button><button id="rpb" disabled>REPLAY</button><button id="new">NEW GAME</button><button id="gear" aria-label="설정">⚙</button></div></div>
+    <div class="tbtn"><span class="rlab">테이블 방향</span><button id="rot90" aria-label="테이블 90도 회전">⟲ 90°</button><span class="tsep"></span><button id="tutB">강좌</button><button id="help">HELP</button><button id="undo" disabled>BACK</button><button id="rpb" disabled>REPLAY</button><button id="new">NEW GAME</button><button id="gear" aria-label="설정">⚙</button></div></div>
   <div class="tr2">
   <div class="board">
     <div class="pl on" id="p0"><span class="dot" style="background:#f6f2e6"></span><div><div class="nm">흰 공</div><div class="meta" id="m0"></div></div><span class="sc" id="s0">0</span></div>
@@ -166,6 +182,9 @@ canvas#cv{display:block;width:100%;touch-action:none;cursor:crosshair}
       <span hidden><span id="spt"></span><span class="gauge" id="gauge"><i id="gfill"></i><b id="gtgt"></b><span id="pwt"></span></span></span>
     </div>
   </div>
+  <div class="tutc" id="tutc" hidden><div class="tuth"><b id="tutT"></b><button id="tutMin" aria-label="카드 접기">▾</button></div>
+    <div id="tutBody"><div id="tutTx"></div><div class="tutsys" id="tutSys"></div><p class="tutres" id="tutRes"></p>
+    <div class="tuta"><button id="tutPrev">이전</button><button id="tutRe">다시 배치</button><button id="tutNext">다음</button><button id="tutList">목록</button><button id="tutX">끝내기</button></div></div></div>
   <div class="cpucard" id="cpucard" hidden><div class="tipsh"><b>컴퓨터의 샷</b></div><div id="cpubody"><p class="tipn">아직 컴퓨터가 친 샷이 없어요.</p></div></div>
   <div class="tips" id="tips" hidden><div class="tipsh"><b id="tiptitle">샷 추천</b><span class="tipnav" id="tipnav"></span><button id="tipx">닫기</button></div><div id="tipbody"></div></div>
 </div>
@@ -233,6 +252,10 @@ details{margin-top:18px;background:var(--pn);border-radius:14px;padding:4px 18px
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
 details ul{margin:4px 0 14px;padding-left:20px;color:var(--mut);max-width:70ch}details li{margin:4px 0}details b{color:var(--ink)}
 </style>
+<div class="setm" id="tutm" hidden><div class="setb" role="dialog" aria-label="강좌 목록">
+<div class="seth"><b>3쿠션 강좌</b><button id="tutmx">닫기</button></div>
+<p class="tipn" style="margin:0 0 10px">설명을 읽고, 정해진 배치에서 직접 쳐서 성공하면 다음 강좌로 넘어가요.</p>
+<div id="tutLs"></div></div></div>
 <div class="setm" id="setm" hidden><div class="setb" role="dialog" aria-label="설정">
 <div class="seth"><b>설정</b><button id="setx">닫기</button></div>
 <div class="opts">
@@ -358,7 +381,7 @@ function setup(){
   msg('<b>흰 공</b> 차례 — 노란 공과 빨간 공을 모두 맞히되, 두 번째 공 전에 쿠션 3번!');ui();
 }
 function ui(){
-  $('n1').textContent=mode===3?'컴퓨터 (노란 공)':'노란 공';$('cpuEx').hidden=$('cpuPz').hidden=mode!==3;$('cpucard').hidden=!(mode===3&&cpuShow);$('lvw').style.display=mode===3?'':'none';document.body.classList.toggle('cpu',cpuLock());
+  $('n1').textContent=mode===3?'컴퓨터 (노란 공)':'노란 공';$('cpuEx').hidden=$('cpuPz').hidden=mode!==3||!!tut;$('cpucard').hidden=!(mode===3&&cpuShow)||!!tut;$('lvw').style.display=mode===3?'':'none';document.body.classList.toggle('cpu',cpuLock());document.body.classList.toggle('cmpon',!!cmp);
   for(const i of [0,1]){
     $('s'+i).textContent=score[i];
     $('m'+i).textContent=`이닝 ${inn[i]} · 하이런 ${best[i]}`;
@@ -419,10 +442,10 @@ function sCue(v){ // 큐 팁이 공을 치는 '톡'
   nz(t,'bandpass',1500+800*lv,2,.08+.35*lv,.018);tn(t,560,.08+.2*lv,.035,380);
 }
 function sRoll(spd){if(sOn()&&rollG)rollG.gain.setTargetAtTime(Math.min(.14,spd*.035),ac.currentTime,.05);else if(rollG)rollG.gain.value=0}
-hooks.cush=(b,v)=>{if(shot&&b.id===cue().id){shot.c++;rec.cush.push({t:simT,x:b.x,y:b.y})}rec.snd.push({t:simT,k:'c',v});sCush(v)};
+hooks.cush=(b,v)=>{if(shot&&b.id===cue().id){shot.c++;shot.rails.push(b.y<=R+1e-6?'T':b.y>=W-R-1e-6?'B':b.x<=R+1e-6?'Lf':'Rt');shot.cp.push([b.x,b.y]);rec.cush.push({t:simT,x:b.x,y:b.y})}rec.snd.push({t:simT,k:'c',v});sCush(v)};
 hooks.hit=(a,b,v)=>{
   const c=cue().id,o=a.id===c?b.id:b.id===c?a.id:null;
-  if(o&&shot&&!shot.hits.includes(o)){shot.hits.push(o);rec.hit.push({t:simT,x:(a.x+b.x)/2,y:(a.y+b.y)/2});if(shot.hits.length===2)shot.cs=shot.c}
+  if(o&&shot&&!shot.hits.includes(o)){shot.hits.push(o);shot.hitC.push(shot.c);shot.hitP.push([(a.x+b.x)/2,(a.y+b.y)/2]);rec.hit.push({t:simT,x:(a.x+b.x)/2,y:(a.y+b.y)/2});if(shot.hits.length===2)shot.cs=shot.c}
   rec.snd.push({t:simT,k:'h',v});sClack(v);
 };
 
@@ -431,14 +454,17 @@ function shoot(){
   if(moving||over||rp||searching||cpuLock())return;clearTips();fire(ang,pow,sp.a,sp.b);
 }
 function fire(an,pw,sa,sb){
+  tutFire();
+  if(!cpuBusy){cmp=null;$('aimhint').textContent='수구를 보낼 곳을 누르고 끌어 조준한 뒤 손을 떼세요'}
   setPhase('shot');
   initAudio();hist=snap();
   const v=.2+6*Math.pow(pw,1.5);
   strike(cue(),an,v,sa,sb);
   simT=0;rec={cue:cue().id,cam:{a:ang,x:cue().x,y:cue().y},f:[{t:0,p:balls.map(b=>[b.x,b.y,b.d.map(v=>v.slice())])}],cush:[],hit:[],snd:[]};
-  shot={hits:[],c:0,cs:0};acc=0;moving=true;locked=false;sCue(v);rec.v0=v;ui();
+  shot={hits:[],c:0,cs:0,rails:[],cp:[],hitC:[],hitP:[]};acc=0;moving=true;locked=false;sCue(v);rec.v0=v;ui();
 }
 function endShot(){
+  if(tut){tutEnd();return}
   const s=shot,ok=s.hits.length===2&&s.cs>=3,who=pname(turn);
   if(ok){
     score[turn]++;run++;best[turn]=Math.max(best[turn],run);
@@ -450,6 +476,7 @@ function endShot(){
     if(mode!==1){turn=1-turn;inn[turn]++}else inn[0]++;
     msg(`<span class="no">실패:</span> ${why}. 이제 <b>${pname(turn)}</b> 차례.`);
   }
+  lastPlan=null;cmp=null; // 내 차례에는 경로를 보여주지 않음 (지난 샷은 REPLAY로 확인)
   shot=null;clearTips();if(!over)aimRed();setPhase('aim');cpuCheck(); // 샷이 끝나면 추천/컴퓨터 계획 경로를 지움
 }
 
@@ -514,12 +541,23 @@ function draw(){
     }
     ctx.restore();
   }
-  if(tips&&tips.list.length&&!moving&&!rp&&!over&&(!tips.cpu||cpuShow)){const o=tips.list[tipSel];ctx.save();ctx.setLineDash([7,5]);ctx.lineWidth=2.2;ctx.strokeStyle='rgba(255,159,28,.95)';ctx.lineJoin='round';
+  // 레일 포인트 값: 긴 쿠션 0~8, 짧은 쿠션 0~4 (코너 0)
+  const railV=c=>(c[1]<=R+1e-6||c[1]>=W-R-1e-6)?c[0]/(L/8):c[1]/(W/4);
+  const lbl=(x,y,t,bg,fg,r0)=>{ctx.save();ctx.translate(x,y);ctx.rotate(-rot);ctx.fillStyle=bg;ctx.beginPath();ctx.arc(0,0,r0,0,7);ctx.fill();ctx.fillStyle=fg;ctx.font=`700 ${r0>8?11:9}px sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,0,.5);ctx.restore()};
+  const tag=(x,y,t)=>{ctx.save();ctx.translate(x,y);ctx.rotate(-rot);ctx.font='700 10px sans-serif';const w=ctx.measureText(t).width+8;ctx.fillStyle='rgba(10,8,6,.8)';ctx.fillRect(-w/2,10,w,15);ctx.fillStyle='#ffd27a';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,0,17.5);ctx.restore()};
+  const guide=(o,full)=>{ctx.save();ctx.lineJoin='round';
+    if(full&&o.opaths)for(const op of o.opaths){ctx.strokeStyle=op.id==='r'?'rgba(255,110,95,.55)':op.id==='y'?'rgba(255,214,60,.55)':'rgba(255,255,255,.5)';ctx.lineWidth=1.6;ctx.setLineDash([3,4]);ctx.beginPath();op.p.forEach((p,i)=>i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1])));ctx.stroke()}
+    ctx.setLineDash([7,5]);ctx.lineWidth=2.2;ctx.strokeStyle='rgba(255,159,28,.95)';
     ctx.beginPath();o.path.forEach((p,i)=>i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1])));ctx.stroke();ctx.setLineDash([]);
     o.hpts.forEach(h=>{ctx.strokeStyle='#ff9f1c';ctx.lineWidth=2;ctx.beginPath();ctx.arc(X(h[0]),Y(h[1]),R*k*1.7,0,7);ctx.stroke()});
-    o.cpts.forEach((c,i)=>{const x=X(c[0]),y=Y(c[1]);ctx.fillStyle='#ff9f1c';ctx.beginPath();ctx.arc(x,y,9,0,7);ctx.fill();
-      ctx.save();ctx.translate(x,y);ctx.rotate(-rot);ctx.fillStyle='#1b1408';ctx.font='700 11px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(i+1,0,.5);ctx.restore()});
-    ctx.restore()}
+    (o.cpost||[]).forEach(c=>lbl(X(c[0]),Y(c[1]),'',"rgba(255,159,28,.55)",'#000',4));
+    o.cpts.forEach((c,i)=>{const x=X(c[0]),y=Y(c[1]);lbl(x,y,i+1,'#ff9f1c','#1b1408',9);if(full)tag(x,y,railV(c).toFixed(1))});
+    ctx.restore()};
+  if(tips&&tips.list.length&&!moving&&!rp&&!over)guide(tips.list[tipSel],!!tips.cpu);
+  // 컴퓨터 샷 뒤: 계획(주황 점선) vs 실제(노란 실선)
+  if(cmp&&!moving&&!rp&&phase!=='shot'){ctx.save();ctx.setLineDash([7,5]);ctx.lineWidth=2;ctx.strokeStyle='rgba(255,159,28,.9)';ctx.beginPath();cmp.plan.forEach((p,i)=>i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1])));ctx.stroke();
+    ctx.setLineDash([]);ctx.lineWidth=2.4;ctx.strokeStyle='rgba(255,226,90,.95)';ctx.beginPath();cmp.act.forEach((p,i)=>i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1])));ctx.stroke();ctx.restore()}
+  drawSysOverlay();
   if(rpTrail){const T=rpTrail;ctx.save();ctx.lineWidth=2;ctx.strokeStyle=rec.cue==='w'?'rgba(255,255,255,.75)':'rgba(255,214,60,.85)';ctx.lineJoin='round';
     ctx.beginPath();T.pts.forEach((p,i)=>i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1])));ctx.stroke();
     T.hit.forEach(h=>{ctx.strokeStyle='#ff6b5e';ctx.lineWidth=2;ctx.beginPath();ctx.arc(X(h.x),Y(h.y),R*k*1.6,0,7);ctx.stroke()});
@@ -683,6 +721,7 @@ function frame(t){
   if(moving){acc+=el;const dt=1/1600;while(acc>=dt){step(dt);simT+=dt;acc-=dt} // 고정 시간 간격: 헬프 계산과 똑같은 결과
     rec.f.push({t:simT,p:balls.map(b=>[b.x,b.y,b.d.map(v=>v.slice())])});sRoll(balls.reduce((a,b)=>a+Math.hypot(b.vx,b.vy),0));if(still()){moving=false;sRoll(0);endShot()}}
   if(gauge)pow=gNow();
+  tutSysUpdate();
   if(phase==='adj'){drawMag();const pv=Math.round(pow*100);if(+$('pow').value!==pv)$('pow').value=pv;$('sph').textContent=`당점 · 힘 ${pv}`}
   $('gfill').style.width=pow*100+'%';$('pwt').textContent=Math.round(pow*100)+'%';$('gtgt').style.left=`calc(${(gauge?gauge.tg:pow)*100}% - 1px)`;$('gtgt').style.display=gauge?'':'none';
   if(Math.abs(zoomT-zoom)>.0005){ // 커서 아래 지점을 고정한 채 부드럽게 확대/축소
@@ -716,7 +755,7 @@ function aimAt(e){
 let phase='aim',aiming=false;
 function setPhase(p){phase=p;const f=$('fig');f.classList.remove('ph-aim','ph-adj','ph-shot');f.classList.add('ph-'+p);
   if(p!=='adj')cancelGauge();if(p==='aim')$('ghint').textContent='';if(p==='adj')requestAnimationFrame(placePanels);setTimeout(vres,0);ui()}
-cv.addEventListener('pointerdown',e=>{if(phase==='shot'||moving||over||rp||cpuLock())return;aiming=true;cv.setPointerCapture(e.pointerId);aimAt(e)});
+cv.addEventListener('pointerdown',e=>{if(phase==='shot'||moving||over||rp||cpuLock())return;if(cmp){cmp=null;$('aimhint').textContent='수구를 보낼 곳을 누르고 끌어 조준한 뒤 손을 떼세요'}aiming=true;cv.setPointerCapture(e.pointerId);aimAt(e)});
 cv.addEventListener('pointermove',e=>{if(phase==='shot'||moving||over||rp||cpuLock())return;if(aiming||(phase==='aim'&&e.pointerType==='mouse'&&!e.buttons))aimAt(e)});
 cv.addEventListener('pointerup',e=>{if(!aiming)return;aiming=false;aimAt(e);if(phase==='aim')setPhase('adj')});
 cv.addEventListener('pointercancel',()=>aiming=false);
@@ -792,19 +831,19 @@ $('rpb').onclick=()=>rp?stopReplay():startReplay();
 function simShot(base,cid,an,pw,a,b,dt,recp){
   const gb=balls,gh=hooks;
   balls=base.map(q=>({id:q.id,x:q.x,y:q.y,vx:0,vy:0,wx:0,wy:0,wz:0,d:null}));
-  const c=balls.find(q=>q.id===cid),pv=[0,0],ev=[],path=recp?[[c.x,c.y]]:null,cpts=[],hpts=[];let cu=0,hits=[],cs=-1,near=9,th=null;
-  hooks={cush(q){if(q!==c||hits.length>=2)return;cu++;ev.push(q.x<=R+1e-9||q.x>=L-R-1e-9?'짧은 쿠션':'긴 쿠션');cpts.push([q.x,q.y])},
+  const c=balls.find(q=>q.id===cid),pv=[0,0],ev=[],path=recp?[[c.x,c.y]]:null,cpts=[],hpts=[],cpost=[],opaths=recp?balls.filter(q=>q!==c).map(q=>({id:q.id,p:[[q.x,q.y]]})):null;let cu=0,hits=[],cs=-1,near=9,th=null;
+  hooks={cush(q){if(q!==c)return;if(hits.length>=2){if(recp)cpost.push([q.x,q.y]);return}cu++;ev.push(q.x<=R+1e-9||q.x>=L-R-1e-9?'짧은 쿠션':'긴 쿠션');cpts.push([q.x,q.y])},
     hit(x,y){const o=x===c?y:y===c?x:null;if(!o||hits.includes(o.id))return;hits.push(o.id);ev.push(BN[o.id]);hpts.push([(x.x+y.x)/2,(x.y+y.y)/2]);
       if(hits.length===1){const nx=o.x-c.x,ny=o.y-c.y,cr=(pv[0]*ny-pv[1]*nx)/((Math.hypot(pv[0],pv[1])||1)*Math.hypot(nx,ny));th={id:o.id,t:Math.max(0,1-Math.abs(cr)),side:cr>0?'왼쪽':'오른쪽'}}
       if(hits.length===2)cs=cu}};
   strike(c,an,.2+6*Math.pow(pw,1.5),a,b);let t=0,n=0;
-  while(t<12){pv[0]=c.vx;pv[1]=c.vy;step(dt);t+=dt;if(recp&&++n%6===0)path.push([c.x,c.y]);
-    if(cs>=0)break;
+  while(t<12){pv[0]=c.vx;pv[1]=c.vy;step(dt);t+=dt;if(recp&&++n%6===0){path.push([c.x,c.y]);for(const o of opaths){const q=balls.find(b2=>b2.id===o.id);o.p.push([q.x,q.y])}}
+    if(cs>=0&&!recp)break;if(recp&&still())break; // 기록할 때는 공이 모두 멈출 때까지 경로를 남김
     if(hits.length===1&&cu>=3){const o=balls.find(q=>q.id!==cid&&q.id!==hits[0]);near=Math.min(near,Math.hypot(o.x-c.x,o.y-c.y)-2*R)}
-    if(!c.vx&&!c.vy&&!c.wx&&!c.wy)break}
+    if(!recp&&!c.vx&&!c.vy&&!c.wx&&!c.wy)break}
   if(recp)path.push([c.x,c.y]);
   balls=gb;hooks=gh;
-  return{ok:cs>=3,near:cs>=3?0:near,ev,th,bank:ev[0]&&ev[0].includes('쿠션'),path,cpts,hpts};
+  return{ok:cs>=3,near:cs>=3?0:near,ev,th,bank:ev[0]&&ev[0].includes('쿠션'),path,cpts,hpts,cpost,opaths};
 }
 let tips=null,tipSel=0,searching=false;
 function clearTips(){tips=null;$('tips').hidden=true}
@@ -835,8 +874,8 @@ async function searchShots(){
   if(!searching)return;
   uniq.sort((x,y)=>y.score-x.score);const pick=[];
   for(const s of uniq){if(pick.length>=3)break;if(!s.ver)continue;const r=simShot(base,cid,...s.j,1/1600,true);
-    if(!pick.some(o=>Math.abs(o.j[0]-s.j[0])<2*deg&&o.r.ev[0]===r.ev[0]))pick.push({...s,r,path:r.path,cpts:r.cpts,hpts:r.hpts})}
-  if(!pick.length&&best){const r=simShot(base,cid,...best.j,1/1600,true);return{miss:true,list:[{j:best.j,r,path:r.path,cpts:r.cpts,hpts:r.hpts,near:best.near}]}}
+    if(!pick.some(o=>Math.abs(o.j[0]-s.j[0])<2*deg&&o.r.ev[0]===r.ev[0]))pick.push({...s,r,path:r.path,cpts:r.cpts,hpts:r.hpts,cpost:r.cpost,opaths:r.opaths})}
+  if(!pick.length&&best){const r=simShot(base,cid,...best.j,1/1600,true);return{miss:true,list:[{j:best.j,r,path:r.path,cpts:r.cpts,hpts:r.hpts,cpost:r.cpost,opaths:r.opaths,near:best.near}]}}
   return{list:pick};
 }
 const tipStr=v=>Math.round(Math.abs(v)*16)/4;
@@ -855,13 +894,93 @@ function renderTips(){
 function tipRows(o){
   const[an,pw,a,b]=o.j,r=o.r,th=r.th;
   const route=r.ev.join(' → ');
+  const railV=c=>(c[1]<=R+1e-6||c[1]>=W-R-1e-6)?c[0]/(L/8):c[1]/(W/4),rails=(r.cpts||[]).map((c,i)=>`${i+1}쿠션 ${railV(c).toFixed(1)}`).join(' → ');
   const thk=th?`${BN[th.id]}의 ${th.side}, ${thick(th.side==='왼쪽'?2*R*(1-th.t):-2*R*(1-th.t)).txt} (${Math.round(th.t*100)}%)`:'-';
   const sp2=[];if(tipStr(b))sp2.push((b>0?'상단 ':'하단 ')+tipStr(b)+'팁');if(tipStr(a))sp2.push((a>0?'오른쪽 ':'왼쪽 ')+tipStr(a)+'팁');
   const kind=r.bank?'빈쿠션 치기 (쿠션을 먼저 맞고 들어가기)':r.th?`${BN[r.th.id]}을 먼저 맞히는 샷`:'-';
   const rob=o.rob!=null?`${'●'.repeat(Math.round(o.rob/2))}${'○'.repeat(3-Math.round(o.rob/2))} — 조준 ±0.2~0.4°, 힘 ±5% 흔들림 6번 중 ${o.rob}번 성공`:'';
-  return `<dl class="tipg"><dt>샷 종류</dt><dd>${kind}</dd><dt>쿠션 길</dt><dd>${route}</dd><dt>두께</dt><dd>${thk}</dd><dt>힘</dt><dd>${Math.round(pw*100)}%</dd><dt>당점</dt><dd>${sp2.join(' · ')||'정중앙'}${a>.06?' (오른쪽 회전)':a<-.06?' (왼쪽 회전)':''}</dd>${rob?`<dt>성공 여유</dt><dd>${rob}</dd>`:''}</dl>`;
+  return `<dl class="tipg"><dt>샷 종류</dt><dd>${kind}</dd><dt>쿠션 길</dt><dd>${route}</dd>${rails?`<dt>레일 포인트</dt><dd>${rails}<br><span style="font-weight:400;color:var(--mut);font-size:12px">긴 쿠션 0~8, 짧은 쿠션 0~4 (코너 0)</span></dd>`:''}<dt>두께</dt><dd>${thk}</dd><dt>힘</dt><dd>${Math.round(pw*100)}%</dd><dt>당점</dt><dd>${sp2.join(' · ')||'정중앙'}${a>.06?' (오른쪽 회전)':a<-.06?' (왼쪽 회전)':''}</dd>${rob?`<dt>성공 여유</dt><dd>${rob}</dd>`:''}</dl>`;
 }
 $('help').onclick=()=>{if(searching)return;findShots()};
+
+/* ===== 튜토리얼 ===== */
+let tut=null;let tutDone={};try{tutDone=JSON.parse(localStorage.getItem('tc_tut')||'{}')}catch(e){}
+const U8=L/8,DLN=0.075; // 긴 쿠션 다이아 간격, 다이아몬드 선(쿠션 코 바깥 7.5cm)
+const sysD=(c,dx,dy)=>{ // 수구 수 D: 조준선을 뒤로 늘려 아래 긴 쿠션/오른쪽 짧은 쿠션 다이아몬드 선과 만나는 값
+  if(dy>=0)return null;let t=(W+DLN-c.y)/(-dy),x=c.x-dx*t;if(x<=L+DLN)return 5-(L+DLN-x)/(2*U8);
+  if(dx>=0)return null;t=(L+DLN-c.x)/(-dx);const y=c.y-dy*t;return 5+(W+DLN-y)/(W/4)};
+const sysF=(c,dx,dy)=>{if(dy>=0)return null;const t=(-DLN-c.y)/dy;return(c.x+dx*t)/U8};
+const Dpt=D=>D<=5?[L+DLN-(5-D)*2*U8,W+DLN]:[L+DLN,W+DLN-(D-5)*(W/4)];
+function onLine(D,F,yy){const o=Dpt(D),f=[F*U8,-DLN],t=(yy-o[1])/(f[1]-o[1]);return[o[0]+(f[0]-o[0])*t,o[1]+(f[1]-o[1])*t]}
+function simCue(x,y,an,pw,a,b){ // 수구만으로 미리 쳐 보고 쿠션 지점과 경로를 얻음
+  const gb=balls,gh=hooks;balls=[{id:'w',x,y,vx:0,vy:0,wx:0,wy:0,wz:0,d:null},{id:'y',x:50,y:50,vx:0,vy:0,wx:0,wy:0,wz:0,d:null},{id:'r',x:60,y:60,vx:0,vy:0,wx:0,wy:0,wz:0,d:null}];
+  const c=balls[0],cp=[],path=[];hooks={cush(q){if(q===c)cp.push([q.x,q.y,path.length])},hit(){}};strike(c,an,.2+6*Math.pow(pw,1.5),a,b);
+  let t=0,n=0;while(t<10&&cp.length<4){step(1/1600);t+=1/1600;if(++n%8===0)path.push([c.x,c.y]);if(still())break}balls=gb;hooks=gh;return{cp,path}}
+function after3(D,F,pw,a,b,dist){ // 이상적인 시스템 샷에서 3쿠션 뒤 dist 지점(목표 공 자리)
+  const c=onLine(D,F,W-.25),an=Math.atan2(-DLN-c[1],F*U8-c[0]),r=simCue(c[0],c[1],an,pw,a,b);if(r.cp.length<3)return null;
+  const st=r.cp[2][2];let acc=0,pr=[r.cp[2][0],r.cp[2][1]];for(let i=st;i<r.path.length;i++){const q=r.path[i];acc+=Math.hypot(q[0]-pr[0],q[1]-pr[1]);pr=q;if(acc>=dist)return q}return null}
+const OFF=[-3,-3];
+const LESSONS=[
+ {g:'기초',t:'두께 1/2 (반공) 맞히기',
+  tx:'<p>두께는 내 공이 목적구의 얼마만큼을 겹쳐 맞히는지를 말해요. <b>1/2 두께</b>는 내 공 중심이 목적구 가장자리를 향하게 겨냥하는 거예요.</p><p>빨간 공을 <b>1/2 두께(40~60%)</b>로 맞혀 보세요. 두께 창에서 숫자를 보며 맞추면 돼요. 맞은 뒤 두 공이 거의 직각(90°)으로 갈라지는 것도 보세요.</p>',
+  set(){return{w:[L*.3,W*.62],r:[L*.62,W*.42],y:OFF,pow:.35,sp:{a:0,b:0}}},
+  chk(i){if(i.hits[0]!=='r'||i.th==null)return[false,'빨간 공을 직접 맞혀야 해요.'];const p=Math.round(i.th*100);return i.th>=.4&&i.th<=.6?[true,`성공! ${p}% 두께로 맞혔어요.`]:[false,`${p}% 두께였어요. 40~60%로 맞춰 보세요.`]}},
+ {g:'기초',t:'끌어치기 — 수구 되돌아오기',
+  tx:'<p>공의 <b>아래쪽</b>을 치면 역회전이 걸려서, 목적구를 맞힌 뒤 내 공이 뒤로 돌아와요. 이게 <b>끌어치기</b>예요.</p><p>당점을 <b>하단 1.5팁 이상</b>으로 내리고 빨간 공을 정면으로 맞혀서, 내 공이 맞은 자리에서 <b>30cm 이상</b> 되돌아오게 해 보세요.</p>',
+  set(){return{w:[L*.3,W*.5],r:[L*.3+.5,W*.5],y:OFF,pow:.45,sp:{a:0,b:0}}},
+  chk(i){if(i.hits[0]!=='r')return[false,'빨간 공을 먼저 맞혀야 해요.'];const d=-i.fmin;return d>=.3?[true,`성공! ${Math.round(d*100)}cm 되돌아왔어요.`]:[false,d>0?`${Math.round(d*100)}cm만 돌아왔어요. 당점을 더 아래로, 힘을 조금 더 세게 쳐 보세요.`:'되돌아오지 않았어요. 당점을 공 아래쪽으로 내려 보세요.']}},
+ {g:'기초',t:'밀어치기 — 수구 따라가기',
+  tx:'<p>공의 <b>위쪽</b>을 치면 앞쪽 회전이 걸려서, 목적구를 맞힌 뒤에도 내 공이 앞으로 계속 따라가요. 이게 <b>밀어치기</b>예요.</p><p>당점을 <b>상단 1.5팁 이상</b>으로 올리고 빨간 공을 정면으로 맞혀서, 내 공이 맞은 자리에서 <b>50cm 이상</b> 따라가게 해 보세요.</p>',
+  set(){return{w:[L*.25,W*.5],r:[L*.25+.45,W*.5],y:OFF,pow:.45,sp:{a:0,b:0}}},
+  chk(i){if(i.hits[0]!=='r')return[false,'빨간 공을 먼저 맞혀야 해요.'];const d=i.fmax;return d>=.5?[true,`성공! ${Math.round(d*100)}cm 따라갔어요.`]:[false,`${Math.round(Math.max(0,d)*100)}cm 따라갔어요. 당점을 더 위로 올려 보세요.`]}},
+ {g:'파이브앤하프 시스템',t:'기준 샷: 5 → 3 → 2',sys:1,
+  tx:'<p>파이브앤하프(코너 5) 시스템은 <b>수구 수 − 1쿠션 수 = 3쿠션 도착 수</b>로 길을 계산해요. 위 긴 쿠션(1쿠션) → 왼쪽 짧은 쿠션(2쿠션) → 아래 긴 쿠션(3쿠션)으로 도는 길이에요.</p><p>테이블에 숫자가 표시돼요. <span style="color:#ffb35c">주황</span>은 수구 수, <span style="color:#8ec5ff">파랑</span>은 1쿠션 수, <span style="color:#7fe0a0">초록</span>은 3쿠션 도착 수예요.</p><p>수구가 5에 있으니 3쿠션 2에 보내려면 1쿠션 <b>3</b>을 겨냥하면 돼요 (5 − 3 = 2). 당점은 <b>상단 0.8팁, 왼쪽 0.8팁</b>(순회전), 힘은 <b>60</b> 정도로 맞춰 두었어요. 3쿠션을 돌아 빨간 공을 맞혀 보세요.</p>',
+  set(){const c=onLine(5,3,W-.25),t=after3(5,3,.6,-.2,.2,.3)||[2*U8,W*.8];return{w:c,r:t,y:OFF,pow:.6,sp:{a:-.2,b:.2},aim:[2,0]}},
+  chk(i){const ok3=i.rails.slice(0,3).join()==='T,Lf,B',hr=i.hits.indexOf('r'),c3=i.T3!=null?i.T3.toFixed(1):'-';
+   if(hr>=0&&ok3&&i.hitC[hr]>=3)return[true,`성공! 3쿠션 ${c3}에 도착해서 빨간 공을 맞혔어요.`];
+   return[false,ok3?`3쿠션 ${c3}에 도착했어요 (목표 2). 1쿠션 수를 다시 계산해 보세요.`:'위 → 왼쪽 → 아래 쿠션 순서로 돌지 않았어요. 1쿠션을 위 긴 쿠션으로 겨냥하세요.']}},
+ {g:'파이브앤하프 시스템',t:'응용: 수구 6에서 3쿠션 2로',sys:1,
+  tx:'<p>이번엔 수구가 오른쪽 짧은 쿠션 쪽 <b>6</b>의 선 위에 있어요. 빨간 공은 3쿠션 <b>2</b> 근처에 있어요.</p><p>1쿠션 수 = 수구 수 − 3쿠션 수 = <b>6 − 2 = ?</b> 직접 계산해서 겨냥해 보세요. 카드의 실시간 계산 칸에서 지금 조준이 시스템상 어디로 가는지 확인할 수 있어요.</p><p>당점과 힘은 앞 강좌와 같아요 (상단·왼쪽 0.8팁, 힘 60).</p>',
+  set(){const c=onLine(6,4,W-.3),t=after3(6,4,.6,-.2,.2,.3)||[2*U8,W*.8];return{w:c,r:t,y:OFF,pow:.6,sp:{a:-.2,b:.2},aim:[2.5,0]}},
+  chk(i){const ok3=i.rails.slice(0,3).join()==='T,Lf,B',hr=i.hits.indexOf('r'),c3=i.T3!=null?i.T3.toFixed(1):'-';
+   if(hr>=0&&ok3&&i.hitC[hr]>=3)return[true,`성공! 6 − 4 = 2. 3쿠션 ${c3}에 도착했어요.`];
+   return[false,ok3?`3쿠션 ${c3}에 도착했어요 (목표 2). 6 − 2 = 4, 1쿠션 4를 겨냥해 보세요.`:'위 → 왼쪽 → 아래 쿠션 순서로 돌지 않았어요.']}}
+];
+function tutList(){let g='';$('tutLs').innerHTML=LESSONS.map((l,i)=>{const h=l.g!==g?`<div class="tlg">${(g=l.g)}</div>`:'';return h+`<button class="tl${tutDone[i]?' done':''}" data-i="${i}"><span class="n">${tutDone[i]?'✓':i+1}</span><span>${l.t}<small>${l.g}</small></span></button>`}).join('');
+  $('tutLs').querySelectorAll('.tl').forEach(b=>b.onclick=()=>{$('tutm').hidden=true;tutLoad(+b.dataset.i)});$('tutm').hidden=false}
+function tutLoad(i){
+  cpuStop();clearTips();cpuPaused=false;tut={i,L:LESSONS[i]};const S=tut.L.set();
+  balls=[mk('w',...S.w),mk('y',...S.y),mk('r',...S.r)];turn=0;over=false;hist=null;rec=null;rp=null;moving=false;
+  pow=S.pow;sp={...S.sp};if(S.aim){const c=balls[0];ang=Math.atan2(-DLN-c.y,S.aim[0]*U8-c.x)}else aimRed();
+  $('tutT').textContent=`강좌 ${i+1}. ${tut.L.t}`;$('tutTx').innerHTML=tut.L.tx;$('tutRes').textContent='';$('tutRes').className='tutres';
+  $('tutSys').classList.toggle('on',!!tut.L.sys);$('tutPrev').disabled=i===0;$('tutNext').disabled=i===LESSONS.length-1;$('tutNext').classList.remove('go');
+  $('tutc').hidden=false;$('tutc').classList.remove('mini');document.body.classList.add('tutmode');
+  msg(`<b>강좌 ${i+1}</b> — ${tut.L.t}`);setPhase('aim');ui()}
+function tutEnd(){
+  const c=cue(),s=shot,hp=s.hitP[0],d=tut.dir,fwd=hp?((c.x-hp[0])*d[0]+(c.y-hp[1])*d[1]):0;
+  let fmax=fwd,fmin=fwd;if(hp&&rec){const ci=balls.findIndex(q=>q.id===c.id),t0=(rec.hit[0]||{}).t||0;for(const f of rec.f){if(f.t<t0)continue;const v=(f.p[ci][0]-hp[0])*d[0]+(f.p[ci][1]-hp[1])*d[1];fmax=Math.max(fmax,v);fmin=Math.min(fmin,v)}}
+  let T3=null;if(s.cp.length>=3){const[a2,b2]=[s.cp[1],s.cp[2]];if(Math.abs(b2[1]-a2[1])>1e-6){const kk=(W+DLN-a2[1])/(b2[1]-a2[1]);T3=(a2[0]+(b2[0]-a2[0])*kk)/U8}} // 다이아몬드 선 기준 3쿠션 도착 수
+  const info={hits:s.hits,hitC:s.hitC,rails:s.rails,cp:s.cp,th:tut.th,fwd,fmax,fmin,T3};
+  const[ok,m]=tut.L.chk(info);$('tutRes').textContent=m;$('tutRes').className='tutres '+(ok?'ok':'no');
+  if(ok){tutDone[tut.i]=1;try{localStorage.setItem('tc_tut',JSON.stringify(tutDone))}catch(e){}if(tut.i<LESSONS.length-1)$('tutNext').classList.add('go')}
+  msg(ok?`<span class="ok">${m}</span> REPLAY로 다시 보거나 다음 강좌로 넘어가세요.`:`<span class="no">${m}</span> '다시 배치'로 다시 해 보세요.`);
+  shot=null;$('tutc').classList.remove('mini');setPhase('aim');ui()}
+function tutExit(){tut=null;$('tutc').hidden=true;document.body.classList.remove('tutmode');$('new').onclick()}
+$('tutB').onclick=()=>{if(moving||cpuBusy)return;tutList()};$('tutmx').onclick=()=>$('tutm').hidden=true;
+$('tutm').addEventListener('click',e=>{if(e.target===$('tutm'))$('tutm').hidden=true});
+$('tutRe').onclick=()=>{if(!moving&&tut)tutLoad(tut.i)};$('tutPrev').onclick=()=>{if(!moving&&tut&&tut.i>0)tutLoad(tut.i-1)};
+$('tutNext').onclick=()=>{if(!moving&&tut&&tut.i<LESSONS.length-1)tutLoad(tut.i+1)};$('tutList').onclick=()=>{if(!moving)tutList()};$('tutX').onclick=()=>{if(!moving)tutExit()};
+$('tutMin').onclick=()=>$('tutc').classList.toggle('mini');
+function tutFire(){if(!tut)return;const t=trace(),c=cue();tut.dir=[Math.cos(ang),Math.sin(ang)];tut.th=null;
+  if(t.ghost){const hb=balls.find(b=>b.x===t.obj[0]&&b.y===t.obj[1]);const off=(hb.x-c.x)*-Math.sin(ang)+(hb.y-c.y)*Math.cos(ang);tut.th=Math.max(0,1-Math.abs(off)/(2*R))}}
+function tutSysUpdate(){if(!tut||!tut.L.sys||moving)return;const c=cue(),dx=Math.cos(ang),dy=Math.sin(ang),D=sysD(c,dx,dy),F=sysF(c,dx,dy);
+  $('tutSys').innerHTML=D!=null&&F!=null?`실시간 계산: 수구 <b style="color:#ffb35c">${D.toFixed(1)}</b> − 1쿠션 <b style="color:#8ec5ff">${F.toFixed(1)}</b> = <span class="big">${(D-F).toFixed(1)}</span> (3쿠션 도착 예상)`:'조준선이 위 긴 쿠션을 향하게 해 보세요.';
+  tut.pred=D!=null&&F!=null?D-F:null}
+function drawSysOverlay(){if(!tut||!tut.L.sys)return;
+  const lab=(x,y,t,col)=>{ctx.save();ctx.translate(X(x),Y(y));ctx.rotate(-rot);ctx.font='700 11px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';const w=ctx.measureText(t).width+6;ctx.fillStyle='rgba(10,8,6,.75)';ctx.fillRect(-w/2,-8,w,16);ctx.fillStyle=col;ctx.fillText(t,0,.5);ctx.restore()};
+  for(let n=0;n<=8;n++){lab(L-n*U8,W+.035,(5-n/2).toFixed(1).replace('.0',''),'#ffb35c');lab(n*U8,-.035,String(n),'#8ec5ff');lab(n*U8,W-.06,String(n),'#7fe0a0')}
+  for(let m=1;m<=4;m++)lab(L+.035,W-m*W/4,String(5+m),'#ffb35c');
+  if(tut.pred!=null&&!moving&&tut.pred>=0&&tut.pred<=8){ctx.save();ctx.fillStyle='#7fe0a0';const x=X(tut.pred*U8),y=Y(W-.11);ctx.beginPath();ctx.moveTo(x,y+12);ctx.lineTo(x-7,y);ctx.lineTo(x+7,y);ctx.fill();ctx.restore()}}
 
 /* 컴퓨터 상대: 헬프와 같은 탐색으로 길을 고르고, 계획을 보여준 뒤 큐를 맞추고 친다 */
 let cpuBusy=false,cpuTok=0;
@@ -869,18 +988,19 @@ const cpust={set textContent(t){const c=$('cpust');if(c)c.textContent=t;$('ghint
 const cpuLock=()=>cpuBusy||(mode===3&&turn===1&&!over); // 컴퓨터 차례 전체(대기 시간 포함) 동안 사용자 조작 잠금
 const LV=[{da:.5,dp:.05,ds:.05,pick:3},{da:.15,dp:.025,ds:.025,pick:2},{da:.05,dp:.01,ds:.01,pick:1}];
 const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*v)};
-let cpuPaused=false,cpuShow=false,cpuStage='';
+let cpuPaused=false,cpuShow=false,cpuStage='',cmp=null,lastPlan=null;
 const wait=async ms=>{let t=0;while(t<ms){const st=Math.min(40,ms-t);await new Promise(r=>setTimeout(r,st));if(!cpuPaused)t+=st}}; // 멈춘 동안은 시간이 흐르지 않음
-function cpuCheck(){if(mode===3&&turn===1&&!over&&!moving&&!cpuBusy)setTimeout(cpuTurn,900)}
+function cpuCheck(){if(tut)return;if(mode===3&&turn===1&&!over&&!moving&&!cpuBusy)setTimeout(cpuTurn,900)}
 async function cpuTurn(){
   if(mode!==3||turn!==1||over||moving||cpuBusy||rp)return;
   if(cpuPaused){setTimeout(cpuTurn,300);return}
+  cmp=null;
   const tok=++cpuTok;cpuBusy=true;searching=true;tips=null;cpuStage='aim';ui();
   $('cpubody').innerHTML='<p style="margin:8px 0 0">컴퓨터가 길을 찾는 중이에요…</p><div class="bar"><i id="tbar"></i></div><p class="tipn" id="cpust"></p>';
   const t=await searchShots();searching=false;
   if(tok!==cpuTok||!t||!t.list.length){cpuBusy=false;if(tok===cpuTok&&t&&!t.list.length){$('cpubody').innerHTML='<p class="tipn">칠 길을 찾지 못해 가운데로 칩니다.</p>';await wait(1200);fire(ang,.5,0,0)}ui();return}
   const L=LV[+$('lv').value],o=t.list[Math.min(t.list.length-1,Math.floor(Math.random()*L.pick))],[an,pw,a,b]=o.j;
-  tips={list:[o],cpu:true,miss:t.miss};tipSel=0;
+  tips={list:[o],cpu:true,miss:t.miss};tipSel=0;lastPlan=o;
   $('cpubody').innerHTML=(t.miss?'<p class="tipn" style="margin-top:8px">완벽한 길이 없어 가장 가까운 길을 노려요.</p>':'')+tipRows(o)+
     `<p class="tipn" id="cpust">큐를 맞추는 중…</p>`;
   setPhase('aim');await wait(1800);if(tok!==cpuTok)return;cpuStage='adj';setPhase('adj');cpust.textContent='큐를 맞추는 중…';
@@ -911,7 +1031,7 @@ function setRot(r,anim=true){ // 가장 짧은 방향으로 회전
 $('rs').oninput=e=>setRot(e.target.value*Math.PI/180,false);
 $('rl').onclick=()=>setRot(rotT-Math.PI/2);$('rr').onclick=()=>setRot(rotT+Math.PI/2);$('r0').onclick=()=>setRot(0);
 $('rme').onclick=()=>setRot(-Math.PI/2-ang);
-$('new').onclick=()=>{cpuStop();target=+$('tgt').value;mode=+$('mode').value;setup();cpuCheck()};
+$('new').onclick=()=>{if(tut){tut=null;$('tutc').hidden=true;document.body.classList.remove('tutmode')}cpuStop();target=+$('tgt').value;mode=+$('mode').value;setup();cpuCheck()};
 $('mode').onchange=$('new').onclick;
 $('tgt').onchange=()=>{target=+$('tgt').value;if(!over)msg(`목표 점수를 ${target}점으로 바꿨어요.`)};
 $('undo').onclick=()=>{if(!hist||moving||rp||searching||cpuBusy)return;clearTips();setPhase('aim');setTimeout(cpuCheck,50);const s=JSON.parse(hist);({balls,turn,score,inn,run,best,over}=s);hist=null;aimRed();msg('직전 샷을 되돌렸어요.');ui()};
@@ -935,9 +1055,6 @@ if(innerHeight>innerWidth*1.15){rot=rotT=Math.PI/2;$('rs').value=90;$('rv').text
 addEventListener('resize',()=>resize());
 setup();resize();requestAnimationFrame(frame);
 }
-</script>
-<script>
-// 홈 화면 앱(PWA): 한 번 열면 인터넷 없이도 실행되도록 파일을 저장
 if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 </script>
 </body></html>
